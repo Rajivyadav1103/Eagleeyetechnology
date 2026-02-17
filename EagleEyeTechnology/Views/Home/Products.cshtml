@@ -1,0 +1,1323 @@
+﻿@{
+    ViewData["Title"] = "Products";
+}
+@{
+    ViewData["Title"] = "Products";
+
+    // Get category from query string, default to CCTV
+    var selectedCategory = Context.Request.Query["category"].ToString();
+    if (string.IsNullOrEmpty(selectedCategory)) selectedCategory = "CCTV";
+}
+<base href="~/Images/" />
+
+<style>
+    /* Left category list */
+    .product-list {
+        max-width: 250px;
+    }
+
+        .product-list h3 {
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+    #categoryList {
+        padding-left: 0;
+    }
+
+        #categoryList .list-group-item {
+            text-align: left;
+            padding-left: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+            #categoryList .list-group-item:hover {
+                background-color: #f0f0f0;
+            }
+
+            #categoryList .list-group-item.active {
+                background-color: #007bff;
+                color: white;
+                font-weight: bold;
+            }
+
+    /* Card styling */
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+        text-align: center;
+        border-radius: 8px;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .image-box {
+        width: 100%;
+        height: 150px;
+        overflow: hidden;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+            .image-box img:hover {
+                transform: scale(1.2);
+            }
+
+    #categoryTitle {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+
+    
+    /* Card styling */
+    .card {
+        width: 100%;
+        margin-bottom: 20px;
+        text-align: center;
+        border-radius: 8px;
+        padding: 10px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    /* Image inside card */
+    .image-box {
+        width: 100%;
+        height: 200px; /* a little bigger for nice view */
+        border-radius: 5px;
+        overflow: hidden;
+        margin-bottom: 15px;
+    }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+            .image-box img:hover {
+                transform: scale(1.1);
+            }
+
+
+    /* Ensure equal height for all cards */
+    .category-products .card {
+        height: 100%; /* make card stretch to equal height */
+        display: flex;
+        flex-direction: column;
+    }
+
+        /* Make card body take remaining space */
+        .category-products .card .card-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* keeps title/desc top, button bottom */
+        }
+
+    .container.mt-5.mb-4 {
+        margin-top: 120px !important;
+    }
+
+</style>
+
+<div class="container mt-5 mb-4" >
+    <div class="row">
+        <!-- Left: Category List -->
+        <div class="col-md-3 product-list">
+            <h3>Categories</h3>
+            <ul class="list-group" id="categoryList">
+                <li class="list-group-item" data-category="CCTV">CCTV</li>
+               
+                <li class="list-group-item" data-category="WIRE">WIRE</li>
+                <li class="list-group-item" data-category="ETHERNET-SWITCH">NVR</li>
+                <li class="list-group-item" data-category="POE-SWITCH">POE SWITCH</li>
+                <li class="list-group-item" data-category="GIGABIT POE-SWITCH">GIGABIT POE SWITCH</li>
+                <li class="list-group-item" data-category="HDD">HDD</li>
+                <li class="list-group-item" data-category="SDD">SSD</li>
+                <li class="list-group-item" data-category="PABX">PABX</li>
+                <li class="list-group-item" data-category="POE-SPLITTER">POE SPLITTER</li>
+                <li class="list-group-item" data-category="MONITOR">MONITOR</li>
+            </ul>
+        </div>
+
+
+        <!------- Right: Products -->
+        <div class="col-md-9">
+
+            <h3 id="categoryTitle">CCTV</h3>
+
+            <!--------------------------- START CCTV Products--------------------------------- -->
+
+            <!-- CCTV- Products -->
+            <div class="row g-3 category-products" id="CCTV">
+                
+
+
+                <!-- CCTV-1 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="/Images/JVS-N617-UDL-2.webp" alt="CCTV 2">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                6.0MP Full-Color Video & Audio PoE Network Camera
+                            </h6>
+
+                            <p>JVS-N617-UDL</p>
+                            <a href="/Home/DetailView#productCCTV1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CCTV-2 Products -->
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="domes.webp" alt="CCTV 3">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: center; margin: 0;">
+                                6.0MP Full-Color Video & Audio PoE Network Camera
+                            </h6>
+                            <p>JVS-N637-UDL</p>
+                            <a href="/Home/DetailView#productCCTV2" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CCTV-3 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-N417-OCR-1.webp" alt="CCTV 4">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                4.0MP Optical Character Recognition Extract Network Camera
+                            </h6>
+                            <p>
+                                JVS-N417-OCR
+                            </p>
+                            <a href="/Home/DetailView#productCCTV3" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CCTV-4 Products -->
+               
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-N53-Z30.webp" style="width:fit-content;" alt="CCTV 5">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: center; margin: 0;">
+                                5MP Full-Color PTZ IP Camera
+                            </h6>
+                            <p>
+                                JVS-N53-Z30
+                            </p>
+                            <a href="/Home/DetailView#productCCTV4" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CCTV-5 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-H950E-1.webp" style="width:fit-content;" alt="CCTV 6">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                3.0MP Wi-Fi Pan/Tilt Network Camera
+                            </h6>
+                            <p>
+                                JVS-H950E
+                            </p>
+                            <a href="/Home/DetailView#productCCTV5" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CCTV-6 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-N97-X3.webp" style="width:fit-content;" alt="CCTV 7">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                3MP Full-Color Wi-Fi Pan/Tilt Camera
+                            </h6>
+                            <p>
+                                JVS-N97-X3
+                            </p>
+                            <a href="/Home/DetailView#productCCTV6" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CCTV -7 Products -->
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-H322C.webp" style="width:fit-content;" alt="CCTV 8">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                3MP Full-Color Wi-Fi Bullet+Pan/Tilt Camera
+                            </h6>
+                            <p>
+                                JVS-H322C
+                            </p>
+                            <a href="/Home/DetailView#productCCTV7" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CCTV -9 Products -->
+                <!-- CCTV-10 Products -->
+                <!-- CCTV-11 Products -->
+                <!-- CCTV-12 Products -->
+
+
+            </div>
+            @* !........---------------------------------------END CCTV  product----------------------------...... *@
+           
+           
+
+            @* !........---------------------------------------START wire product----------------------------...... *@
+            <div class="row g-3 category-products" id="WIRE" style="display:none;">
+                <!-- WIRE -1 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/CAT-6-OUTDOOR.png" style="width:fit-content;" alt="WIRE 1 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                CAT-6 UTP CABLE 0.5CCA-OUTDOOR
+
+                            </h6>
+                            <p>
+                                Eagle Eye High Quality Cat-6 cable
+
+                            </p>
+                            <a href="/Home/DetailView#productWIRE1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- WIRE -2 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/cat-indoor.png" style="width:fit-content;" alt="WIRE 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                CAT-6 UTP CABLE 0.5CCA-INDOOR
+
+                            </h6>
+                            <p>
+                                Eagle Eye High Quality Cat-6 cable
+
+                            </p>
+                            <a href="/Home/DetailView#productWIRE2" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WIRE -3 Products -->
+                 <!-- WIRE -4 Products -->
+                <!-- WIRE -5 Products -->
+                <!-- WIRE -6 Products -->
+
+               
+            </div>
+            @* ---------------------------------------end wire product------------------------------------------- *@
+
+
+            @* !........---------------------------------------START GIGABIT product----------------------------...... *@
+            <div class="row g-3 category-products" id="GIGABIT POE-SWITCH" style="display:none;">
+                <!------GIGABIT -1 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/HR903-AFG-41Y--E6-AD-A3-E9-9D-A2.jpg" style="width:fit-content;" alt="WIRE 1 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                HR903-AFG-41Y
+
+                            </h6>
+                            <p>
+                                HR903-AFG-41Y
+
+                            </p>
+                            <a href="/Home/DetailView#productGIGABIT1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- GIGABIT -2 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/HR-SWG00160-600x309.jpg" alt="WIRE 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                16-Port Gigabit Ethernet Switch HRUI HR-SWG00160
+
+                            </h6>
+                            <p>
+                                HR-SWG00160
+
+                            </p>
+                            <a href="/Home/DetailView#productGIGABIT2" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GIGABIT -3 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/d7449894-564f-464a-9bfc-acccff488891.png" alt="WIRE 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                HR-SWG10240D
+
+                            </h6>
+                            <p>
+                                HR-SWG10240D
+
+                            </p>
+                            <a href="/Home/DetailView#productGIGABIT3" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- GIGABIT -4 Products -->
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/0e9195ab-f380-43a1-a830-80037f5c19a0.png" alt="WIRE 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                HR-SWG0080+ - 8 Ports Gigabit Ethernet Switch (Plastic shell)
+
+                            </h6>
+                            <p>
+                                HR-SWG0080+
+
+                            </p>
+                            <a href="/Home/DetailView#productGIGABIT4" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- GIGABIT -5 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/c2db76f6-bb18-4367-9b7d-e1b330619ad4.png" alt="WIRE 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                HR-SWG0050+ - 5 Ports Gigabit Ethernet Switch (Plastic shell)
+
+                            </h6>
+                            <p>
+                                HR-SWG0050+
+
+                            </p>
+                            <a href="/Home/DetailView#productGIGABIT5" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GIGABIT -6 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/HR-SW0080+.jpg" alt="WIRE 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                8-Port 100MbpsEthernetSwitch（PlasticShell）
+
+                            </h6>
+                            <p>
+                                HR-SW0080+
+
+                            </p>
+                            <a href="/Home/DetailView#productGIGABIT6" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GIGABIT -7 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/WhatsApp Image 2025-09-21 at 16.42.05_05fa4606.jpg" alt="WIRE 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                5-Port 100MbpsEthernetSwitch(PlasticShell)
+
+                            </h6>
+                            <p>
+                                HR-SW0050+
+
+                            </p>
+                            <a href="/Home/DetailView#productGIGABIT7" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                  <!-- GIGABIT -8 Products -->
+                <!-- GIGABIT -9 Products -->
+
+
+            </div>
+            @* ---------------------------------------GIGABIT SWITCH product------------------------------------------- *@
+
+
+            @* ----------------------ETHERNET-SWITCH (NVR) START  product------------------------------------- *@
+
+            <div class="row g-3 category-products" id="ETHERNET-SWITCH" style="display:none;">
+
+                <!-- NVR-1 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-ND7932-HV.webp" style="width:fit-content;" alt="POE 1 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                32CH 2HDD H.265 NVR
+
+                            </h6>
+                            <p>
+                                JVS-ND7932-HV
+
+                            </p>
+                            <a href="/Home/DetailView#productNVR1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NVR -2 Products -->
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-ND9164-HZ-1.webp" style="width:fit-content;" alt="POE 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                64CH 8HDD H.265 NVR
+
+                            </h6>
+                            <p>
+                                JVS-ND9164-HZ
+
+                            </p>
+                            <a href="/Home/DetailView#productNVR2" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NVR -3 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-ND7604-HP-1.webp" style="width:fit-content;" alt="POE 3 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                4CH H.265 4K NVR
+
+
+                            </h6>
+                            <p>
+                                JVS-ND7604-HP
+
+                            </p>
+                            <a href="/Home/DetailView#productNVR3" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NVR -4 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-ND6610-HD.webp" style="width:fit-content;" alt="POE 4 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                10CH H.265 NVR
+
+
+                            </h6>
+                            <p>
+                                JVS-ND6610-HD
+
+                            </p>
+                            <a href="/Home/DetailView#productNVR4" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NVR -5 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-ND6616-HD.webp" style="width:fit-content;" alt="POE 5 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                16CH H.265 NVR
+
+
+
+                            </h6>
+                            <p>
+                                JVS-ND6616-HD
+
+                            </p>
+                            <a href="/Home/DetailView#productNVR5" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NVR -6 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-ND6616-HD.webp" style="width:fit-content;" alt="POE 6 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                256CH 3-in-1 Video Management Server
+
+                            </h6>
+                            <p>
+                                JVS-VM3802-U
+
+                            </p>
+                            <a href="/Home/DetailView#productNVR6" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+              </div>
+
+                <!-- ----------------------END  NVR-SWITCH  ------------------------->
+            @* !........---------------------------------------POESWITCH product----------------------------...... *@
+            <div class="row g-3 category-products" id="POE-SWITCH" style="display:none;">
+                <!-- POEE SWITCH -1 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+                            <img src="~/Images/HR903BY3.jpg" style="width:fit-content;" alt="Wir 1 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                HR903-AF-42Y
+
+                            </h6>
+                            <p>
+                                HR903-AF-42Y
+
+                            </p>
+                            <a href="/Home/DetailView#productPOESWITCH1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- POE SWITCH -2 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+
+                            <img src="~/Images/HR903-AF-82Y-E6-AD-A3-E9-9D-A211.jpg" style="width:fit-content;" alt="WIR 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                HR903-AF-82Y-80
+
+                            </h6>
+                            <p>
+                                HR903-AF-82Y-80
+
+                            </p>
+                            <a href="/Home/DetailView#productPOESWITCH2" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POE SWITCH -3 Products -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="image-box">
+
+
+                            <img src="~/Images/HR903-AFG-41Y--E6-AD-A3-E9-9D-A2.jpg" style="width:fit-content;" alt="WIR 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                HR903-AFG-41Y
+                            </h6>
+                            <p>
+                                HR903-AFG-41Y
+
+                            </p>
+                            <a href="/Home/DetailView#productPOESWITCH3" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POE SWITCH -4 Products -->
+                <!-- POE SWITCH -5 Products -->
+                <!-- POE SWITCH -6 Products -->
+
+
+            </div>
+            @* ---------------------------------------end poe switch product------------------------------------------- *@
+
+
+            @* --------------------------------start HDD CARD----------------------------------------- *@
+            <div class="row g-3 category-products" id="HDD" style="display:none;">
+                <!-- HDD-1 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/500TB_Internal_hard_disk.webp" style="width:fit-content;" alt="HDD 1 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 500 GB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT3500SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- HDD-2 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/1TB_Internal_hard_disk.webp" style="width:fit-content;" alt="HDD 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 1 TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35001SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD2" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+               
+
+
+                  <!-- HDD-3 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/2TB_Internal_hard_disk_copy.webp" style="width:fit-content;" alt="HDD 3 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 2TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35002SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD3" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- HDD-4 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/3TB_Internal_hard_disk_copy.webp" style="width:fit-content;" alt="HDD 4 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 3TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35003SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD4" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                 <!-- HDD-5 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/4TB_Internal_hard_disk_copy.webp" style="width:fit-content;" alt="HDD 5 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 4TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35004SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD5" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                   <!-- HDD-6 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/6tb_internal_hard_disk_copy.webp" style="width:fit-content;" alt="HDD 6 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 6TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35006SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD6" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                   <!-- HDD-7 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/8tb_disk_edm_copy.webp" style="width:fit-content;" alt="HDD 7 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 8TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35008SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD7" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                   <!-- HDD-8 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/10TB_Internal_hard_disk_copy.webp" style="width:fit-content;" alt="HDD 8 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 10TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35010SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD8" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                   <!-- HDD-9 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/12TB_Internal_hard_disk_copy.webp" style="width:fit-content;" alt="HDD 9 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 12TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35012SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD9" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                   <!-- HDD-10 Products -->
+
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/16TB_Internal_hard_disk_copy.webp" style="width:fit-content;" alt="HDD 9 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 16TB SATA Internal Hard Drive, 3.5 Inch, High Performance Desktop HDD
+
+                            </h6>
+                            <p>
+                                MODEL NO: CT35016SC
+
+                            </p>
+                            <a href="/Home/DetailView#productHDD10" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- HDD-11 Products -->
+                   <!-- HDD-6 Products -->
+
+
+
+
+
+
+
+
+                
+            </div>
+                @* --------------------------------END HDD CARD----------------------------------------- *@
+
+
+
+
+
+            @*------------------------------- start SSD CARD-------------------------------------------- *@
+            <div class="row g-3 category-products" id="SDD" style="display:none;">
+                <!-- SSD-1 Products -->
+
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/128NVME.webp" style="width:fit-content;" alt="sdd 1 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                Consistent 128GB NVMe PCIe M.2 SSD 2280, 3D NAND with SLC Cache, Up to 2200MB/s
+
+                            </h6>
+                            <p>
+                                MODEL NO: CTNVMe002S7
+
+                            </p>
+                            <a href="/Home/DetailView#productSDD1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- SSD-2 Products -->
+                <!-- SSD-3 Products -->
+                <!-- SSD-4 Products -->
+                <!-- SSD-5 Products -->
+                <!-- SSD-6 Products -->
+                <!-- SSD-7 Products -->
+               
+            </div>
+
+            @* ------------------------------------------------------end SSD ----------------------------------------- *@
+
+            @* ------------------------------------------------------start PABX ---------------------------------------*@
+
+            <div class="row g-3 category-products" id="PABX" style="display:none;">
+                <!-- PABX-1 Products -->
+
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/432PABX.jpg" style="width:fit-content;" alt="HDD 9 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                PBX System 4CO+32EXT TAD-432
+
+                            </h6>
+                            <p>
+                                Brand: Miracall
+
+                            </p>
+                            <a href="/Home/DetailView#productPABX1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                 <!-- PABX-2 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/424PABX.jpg" style="width:fit-content;" alt="HDD 9 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                PBX System 4CO+24EXT TAD-424
+
+                            </h6>
+                            <p>
+                                Brand: Miracall
+
+                            </p>
+                            <a href="/Home/DetailView#productPABX2" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                  <!-- PABX-3 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/416PABX.jpg" style="width:fit-content;" alt="HDD 9 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                PBX System 4CO+16EXT TAD-416
+
+                            </h6>
+                            <p>
+                                Brand: Miracall
+
+                            </p>
+                            <a href="/Home/DetailView#productPABX3" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PABX-4 PRoducts -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/208PABX.jpg" style="width:fit-content;" alt="HDD 9 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                PBX System 2CO+8EXT TAD-208
+
+                            </h6>
+                            <p>
+                                Brand: Miracall
+
+                            </p>
+                            <a href="/Home/DetailView#productPABX4" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- PABX-5 Products -->
+                <!-- PABX-6 Products -->
+                
+            </div>
+            @*--------------------------------------------------------- end PABX----------------------------- *@
+
+
+            @* ------------------------------------------------------start POE SPLITTER ---------------------------------------*@
+
+            <div class="row g-3 category-products" id="POE-SPLITTER" style="display:none;">
+                <!-- POE SPLITTER Products -->
+
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/POESPLITTER1.jpg" style="width:fit-content;" alt="HDD 9 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                100M  AF Standard PoE Splitter, DC12V1A  with self-adaption
+
+                            </h6>
+                            <p>
+                                HR-AF-PD12D
+
+                            </p>
+                            <a href="/Home/DetailView#productPOESPLITTER1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- POE SPLITTER-2 Products -->
+              
+
+            </div>
+
+            @* ------------------------------------------------------END POE SPLITTER ---------------------------------------*@
+
+
+            @*---------------------------------------------- MONITOR start----------------------------------------------- *@
+            <div class="row g-3 category-products" id="MONITOR" style="display:none;">
+
+                <!-- MONITOR-1 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/moniotr22-inch curved.webp" style="width:fit-content;" alt="monitor 1 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                22″ LED Monitor
+
+
+                            </h6>
+                            <p>
+                                JVS-22LCD-B
+
+                            </p>
+                            <a href="/Home/DetailView#productMONITOR1" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- MONITOR-2 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-19LED-A.webp" style="width:fit-content;" alt="monitor 2 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                22″ LED Monitor
+
+
+                            </h6>
+                            <p>
+                                JVS-19LED-A
+
+                            </p>
+                            <a href="/Home/DetailView#productMONITOR2" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                    </div>
+                <!-- MONITOR-3 Products -->
+                    <div class="col-md-4">
+                        <div class="card ">
+                            <div class="image-box">
+
+                                <img src="~/Images/JVS-22LED-A.webp" style="width:fit-content;" alt="monitor 3 ">
+                            </div>
+                            <div class="card-body">
+                                <h6 style="text-align: justify-all; margin: 0;">
+                                    22″ LED Monitor
+
+
+                                </h6>
+                                <p>
+                                    JVS-22LED-A
+
+                                </p>
+                            <a href="/Home/DetailView#productMONITOR3" class="btn btn-primary">View Details</a>
+                            </div>
+                        </div>
+                        </div>
+
+                <!-- MONITOR-4 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-32LED-A.webp" style="width:fit-content;" alt="monitor 3 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                32″ LED Monitor
+
+
+                            </h6>
+                            <p>
+                                JVS-32LED-A
+
+                            </p>
+                            <a href="/Home/DetailView#productMONITOR4" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                 <!-- MONITOR-5 Products -->
+                <div class="col-md-4">
+                    <div class="card ">
+                        <div class="image-box">
+
+                            <img src="~/Images/JVS-43LED-A.webp" style="width:fit-content;" alt="monitor 3 ">
+                        </div>
+                        <div class="card-body">
+                            <h6 style="text-align: justify-all; margin: 0;">
+                                43″ LED Monitor
+
+
+                            </h6>
+                            <p>
+                                JVS-43LED-A
+
+                            </p>
+                            <a href="/Home/DetailView#productMONITOR5" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MONITOR-6 Products -->
+
+                
+                <!-- MONITOR-7 Products -->
+            </div>
+            @* ------------------------------------------------------end MONITOR -----------------------------------------*@
+
+          
+        </div>
+    </div>
+</div>
+
+<script>
+    const categories = document.querySelectorAll('#categoryList .list-group-item');
+    const categoryProducts = document.querySelectorAll('.category-products');
+    const categoryTitle = document.getElementById('categoryTitle');
+
+    categories.forEach(cat => {
+        cat.addEventListener('click', function () {
+            // Active class
+            categories.forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+
+            const categoryName = this.getAttribute('data-category');
+            categoryTitle.textContent = categoryName;
+
+            // Show/Hide products
+            categoryProducts.forEach(div => {
+                if (div.id === categoryName) div.style.display = 'flex';
+                else div.style.display = 'none';
+            });
+        });
+    });
+</script>
+
+
+           
+
+
+@* ----------------------------------this for link ahref --------------------*@
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const categories = document.querySelectorAll('#categoryList .list-group-item');
+        const categoryProducts = document.querySelectorAll('.category-products');
+        const categoryTitle = document.getElementById('categoryTitle');
+
+        // Get initial category from Razor query string
+        const initialCategory = '@Html.Raw(selectedCategory)';
+
+        function showCategory(categoryName) {
+            // Update title
+            categoryTitle.textContent = categoryName;
+
+            // Show/hide products
+            categoryProducts.forEach(div => {
+                div.style.display = div.id === categoryName ? 'flex' : 'none';
+            });
+
+            // Update active class in left category list
+            categories.forEach(c => c.classList.remove('active'));
+            const leftCat = document.querySelector(`#categoryList .list-group-item[data-category="${categoryName}"]`);
+            if(leftCat) leftCat.classList.add('active');
+        }
+
+        // Show category on page load (header dropdown click or default)
+        showCategory(initialCategory);
+
+        // Left category click
+        categories.forEach(cat => {
+            cat.addEventListener('click', function () {
+                showCategory(this.getAttribute('data-category'));
+            });
+        });
+    });
+</script>

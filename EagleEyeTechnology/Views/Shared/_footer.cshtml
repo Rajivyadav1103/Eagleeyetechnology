@@ -1,0 +1,350 @@
+﻿<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+  
+    /* Footer Base */
+    .footer {
+        background-color: #1a1a1a;
+        color: #fff;
+        padding: 40px 0 20px;
+        font-family: Arial, sans-serif;
+        
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 220px;
+        padding: 0 10px;
+    }
+
+        .footer-section h3 {
+            color: #ff6600;
+            margin-bottom: 20px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+            .footer-section h3::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                bottom: 0;
+                transform: translateX(-50%);
+                width: 100px; /* underline length */
+                height: 2px;
+                background-color: #ff6600;
+            }
+
+        .footer-section p {
+            text-align: justify;
+            line-height: 1.6;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+    .footer-links,
+    .contact-info {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .footer-links li,
+        .contact-info li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+            .footer-links a:hover {
+                color: #ff6600;
+            }
+
+        .contact-info i {
+            color: #ff6600;
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #333;
+            border-radius: 50%;
+            text-align: center;
+            color: #fff;
+            font-size: 16px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+            .social-links a:hover {
+                background-color: #ff6600;
+                color: #fff;
+            }
+
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        text-align: center;
+        border-top: 1px solid #333;
+        margin-top: 20px;
+        color: #999;
+        font-size: 14px;
+    }
+
+        .footer-bottom a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+            .footer-bottom a:hover {
+                color: #ff6600;
+            }
+
+    /* Responsive */
+    @@media (max-width: 992px) {
+        .footer-section {
+            flex: 0 1 45%; /* Two sections per row */
+            margin-bottom: 30px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .footer-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-section {
+            flex: 0 1 100%; /* Full width */
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .contact-info li {
+            justify-content: center;
+        }
+    }
+
+
+    @@media (max-width: 768px) {
+        .footer-container {
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+        }
+
+        .footer-section {
+            flex: 0 1 100% !important;
+            margin-left: 0 !important; /* remove any manual margin-left on mobile */
+            margin-bottom: 30px !important;
+            text-align: center !important;
+        }
+
+            .footer-section p {
+                text-align: center !important;
+            }
+
+        .social-links {
+            justify-content: center !important;
+        }
+
+        .contact-info li {
+            justify-content: center !important;
+        }
+    }
+
+</style>
+
+<footer class="footer">
+    <div class="footer-container">
+        <!-- About Us -->
+        <div class="footer-section">
+            <h3>About Us</h3>
+            <p>
+                Eagle Eye Technology, founded in 2010, is a trusted security solutions distributor in Nepal. With a skilled and passionate team, the company provides advanced digital surveillance systems and reliable customer support, aiming to create a safer environment nationwide.
+            </p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/mohan.dhungana3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section" style="margin-left:70px;">
+            <h3>JOVISION CCTV</h3>
+            <ul class="footer-links">
+             
+                <li><a asp-controller="Home" asp-action="index">Home</a></li>
+                <li><a asp-controller="Home" asp-action="about">Abouts Us</a></li>
+                <li><a asp-controller="Home" asp-action="contact">Contact Us</a></li>
+                <li><a asp-controller="Home" asp-action="products">Products</a></li>
+              
+            </ul>
+        </div>
+
+        <!-- Our Services -->
+        <div class="footer-section">
+            <h3>Quick Link</h3>
+
+
+            <ul class="footer-links">
+                <li><a href="/Home/Products?category=CCTV">JOVISION</a></li>
+                <li><a href="/Home/Products?category=WIRE">Wires</a></li>
+                <li><a href="/Home/Products?category=POE-SWITCH">POE Switch</a></li>
+                <li><a href="/Home/Products?category=HDD">HDD</a></li>
+                <li><a href="/Home/Products?category=SDD">SSD</a></li>
+                <li><a href="/Home/Products?category=PABX">PABX</a></li>
+                <li><a href="/Home/Products?category=MONITOR">Monitor</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Us -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+                <li><i class="fas fa-map-marker-alt"></i>Newroad-22,Kathmandu, Nepal</li>
+                <a href="tel:015313660">
+                    <i class="fa fa-phone" aria-hidden="true"></i>
+                    <span class="padding_left_10">01-5313660</span>
+                </a>
+                </li>
+                <li>
+
+                    <a href="https://wa.me/9779851100162" target="_blank">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span class="padding_left_10">9851100162</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://mail.google.com/mail/?view=cm&to=unitechnep@gmail.com" target="_blank">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                        <span class="padding_left_10">unitechnep@gmail.com</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+
+
+
+
+    <style>
+        /* Footer links styling */
+        .footer-section .contact-info a {
+            color: #fff; /* White text */
+            text-decoration: none; /* Remove underline */
+        }
+
+            .footer-section .contact-info a:hover {
+                color: #fff; /* Keep white on hover */
+                text-decoration: none; /* No underline on hover */
+            }
+
+        /* Optional: add some spacing for icons and text */
+        .footer-section .contact-info i {
+            margin-right: 8px;
+        }
+    </style>
+
+
+
+
+    <div class="footer-bottom">
+        &copy; <span id="year"></span>
+        <a asp-controller="Home" asp-action="Index"
+           style="text-decoration: none; font-weight: ;"
+           onmouseover="this.style.color='#ff4d00'"
+           onmouseout="this.style.color=''">
+            Eagle Eye Technology
+        </a>. All Rights Reserved | Designed by
+        <a href="https://my-portfolio-website-one-amber.vercel.app/" target="_blank"
+           style="text-decoration: none;"
+           onmouseover="this.style.color='#ff4d00'"
+           onmouseout="this.style.color=''">
+            Rajiv Yadav
+        </a>
+    </div>
+
+    <script>
+        // Automatically update year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</footer>
+
+
+<!-- Chatbot Icon -->
+<div class="chatbot-icon" id="chatbot-icon">
+    <i class="fas fa-comments"></i>
+</div>
+
+<!-- Chatbot Container -->
+<div class="chatbot-container" id="chatbot-container">
+    <div class="chatbot-header">
+        <h3><i class="fas fa-robot"></i>  Eagle Eye Technology</h3>
+
+   
+
+        <button class="chatbot-close" id="chatbot-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="chatbot-messages" id="chat-messages">
+        <div class="message bot-message">
+            Hello! 👋 Welcome to Eagle Eye Technology. How can we assist you today?
+            <div class="quick-replies">
+                <button class="quick-reply" data-reply="services">
+                    Our Services
+                </button>
+                <button class="quick-reply" data-reply="products">
+                    View Products
+                </button>
+                <button class="quick-reply" data-reply="contact">
+                    Contact Info
+                </button>
+                <button class="quick-reply" data-reply="quote">Get a Quote</button>
+            </div>
+        </div>
+    </div>
+    <div class="chatbot-input">
+        <input type="text"
+               id="chat-input"
+               placeholder="Type your message here..." />
+        <button id="chat-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script> 

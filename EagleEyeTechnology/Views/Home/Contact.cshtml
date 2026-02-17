@@ -1,0 +1,591 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  @model IEnumerable<EagleEyeTechnology.Models.Contact>
+<!-- Header Image -->
+<section class="header-image-sec mt-5">
+    <div class="header-content-sec">
+        <h1>Contact EagleEye Technology</h1>
+        <p>Professional CCTV Solutions & Security Experts</p>
+    </div>
+</section>
+
+
+
+    <!-- =========================Main Content =========================-->
+
+
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #059669;
+            --cream-bg: #f8f5f0;
+            --cream-light: #fffcf5;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e5e0d6;
+        }
+
+     
+
+        .about {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hjk {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background: var(--cream-light);
+        }
+
+        .card-body {
+            padding: 3rem;
+        }
+
+        .side-by-side-row {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        /* Contact Form Styles */
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+        }
+
+            .form-header h3 {
+                color: var(--text);
+                font-size: 1.8rem;
+                margin-bottom: 0.5rem;
+                font-weight: 700;
+            }
+
+            .form-header p {
+                color: var(--text-light);
+                margin-bottom: 0;
+            }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--cream-bg);
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+                background: white;
+            }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+            .btn-submit:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            }
+
+        /* Address Box Styles */
+        .address-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            height: 100%;
+        }
+
+            .address-box h3 {
+                color: var(--text);
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+                font-weight: 700;
+            }
+
+            .address-box p {
+                color: var(--text);
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 1.1rem;
+            }
+
+            .address-box i {
+                color: var(--primary);
+                width: 20px;
+                text-align: center;
+            }
+
+            .address-box a {
+                text-decoration: none;
+                color: inherit;
+                transition: color 0.3s ease;
+            }
+
+                .address-box a:hover {
+                    color: var(--primary);
+                }
+
+        /* Opening Hours Styles */
+        .opening-hours-box {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border);
+        }
+
+            .opening-hours-box h3 {
+                color: var(--text);
+                font-size: 1.4rem;
+                margin-bottom: 1.5rem;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .opening-hours-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .day-time {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+            .day-time:last-child {
+                border-bottom: none;
+            }
+
+        .day {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .time {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .day-time.emergency {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 10px;
+        }
+
+            .day-time.emergency .day {
+                color: #dc2626;
+                font-weight: 700;
+            }
+
+            .day-time.emergency .time {
+                color: #dc2626;
+                font-weight: 600;
+            }
+
+        /* Message Container */
+        #messageContainer {
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            padding: 1rem 1.5rem;
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 992px) {
+            .side-by-side-row
+
+        {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .about {
+            font-size: 2.5rem;
+        }
+
+        .hjk {
+            font-size: 1.2rem;
+        }
+
+        }
+
+        @@media (max-width: 768px) {
+            .card-body
+
+        {
+            padding: 2rem;
+        }
+
+        .contact-form,
+        .address-box {
+            padding: 2rem;
+        }
+
+        .about {
+            font-size: 2rem;
+        }
+
+        }
+
+        @@media (max-width: 576px) {
+            .card-body
+
+        {
+            padding: 1.5rem;
+        }
+
+        .contact-form,
+        .address-box {
+            padding: 1.5rem;
+        }
+
+        .day-time {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        }
+    </style>
+
+    <!-- Contact Header -->
+    <div class="container mt-5">
+     
+        <div class="leadership-heading-wrapper">
+            <b class="contact-glow-title">Contact Us</b>
+        </div>
+
+       
+
+     
+    </div>
+
+    <!-- Messages will appear here -->
+    <div id="messageContainer"></div>
+
+    <!-- Contact Form and Address Section -->
+    <div class="container mt-4 mb-5">
+        <div class="card">
+            <div class="card-body">
+                <div class="side-by-side-row">
+                    <!-- Contact Form Column -->
+              
+
+                <!-- ====== Contact Form and Table Layout ====== -->
+                <div class="row">
+                    <!-- ====== Form Section ====== -->
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>Contact Form</h4>
+                                <div class="mt-3">
+                                    <label>First Name</label>
+                                    <input type="text" class="form-control txtFirstName" />
+                                </div>
+
+                                <div class="mt-3">
+                                    <label>Last Name</label>
+                                    <input type="text" class="form-control txtLastName" />
+                                </div>
+
+                                <div class="mt-3">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control txtEmail" />
+                                </div>
+
+                                <div class="mt-3">
+                                    <label>Phone Number</label>
+                                    <input type="tel" class="form-control txtPhone" />
+                                </div>
+
+                                <div class="mt-3">
+                                    <label>Message</label>
+                                    <textarea class="form-control txtMessage" rows="4"></textarea>
+                                </div>
+
+                                <div class="mt-4">
+                                    <button type="button" class="btn btn-danger btncancel">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <button type="button" class="btn btn-success btnsave">
+                                        <i class="fas fa-paper-plane"></i> Send Message
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ========== SCRIPTS SECTION ========== -->
+                @section Scripts {
+                  
+
+                    <script>
+                        // ✅ Initialize DataTable with buttons
+                        new DataTable('.tblSetup', {
+                            dom: 'Bfrtip',
+                            buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+                        });
+
+                                               // ✅ Save button click
+                        $(document).on('click', '.btnsave', function () {
+                            var xyz = {
+                                FirstName: $('.txtFirstName').val().trim(),
+                                LastName: $('.txtLastName').val().trim(),
+                                Email: $('.txtEmail').val().trim(),
+                                PhoneNumber: $('.txtPhone').val().trim(),
+                                Message: $('.txtMessage').val().trim()
+                            };
+
+                            // ✅ Validation
+                            if (xyz.FirstName === "") return toastr["error"]("Enter first name");
+                            if (xyz.LastName === "") return toastr["error"]("Enter last name");
+                            if (xyz.Email === "") return toastr["error"]("Enter email");
+                            if (xyz.PhoneNumber === "") return toastr["error"]("Enter phone number");
+                            if (xyz.Message === "") return toastr["error"]("Enter message");
+
+                            // ✅ Block UI before sending request
+                            $.blockUI({
+                                message: '<h4><i class="fa fa-spinner fa-spin"></i> Sending message, please wait...</h4>',
+                                css: {
+                                    border: 'none',
+                                    padding: '20px',
+                                    backgroundColor: '#000',
+                                    borderRadius: '10px',
+                                    opacity: 0.7,
+                                    color: '#fff',
+                                    fontWeight: '600'
+                                }
+                            });
+
+                            // ✅ AJAX call
+                            $.ajax({
+                                type: 'POST',
+                                url: '@Url.Action("Create", "Home")',
+                                data: JSON.stringify(xyz),
+                                contentType: 'application/json; charset=utf-8',
+                                success: function (response) {
+                                    $.unblockUI(); // ✅ Always unblock after success
+
+                                    if (response.success) {
+                                        toastr["success"](response.message, "OK");
+                                        clearForm();
+
+                                        // ✅ Reload after 1 second
+                                        setTimeout(function () {
+                                            location.reload();
+                                        }, 1000);
+                                    } else {
+                                        toastr["error"](response.message, "Error");
+                                    }
+                                },
+                                error: function (xhr, status, error) {
+                                    $.unblockUI(); // ✅ Always unblock on error
+                                    toastr["error"]("Something went wrong! " + error, "Error");
+                                }
+                            });
+                        });
+
+
+                        // ✅ Clear form function
+                        function clearForm() {
+                            $('.txtFirstName, .txtLastName, .txtEmail, .txtPhone, .txtMessage').val('');
+                        }
+
+                        // ✅ Cancel button
+                        $(document).on('click', '.btncancel', function () {
+                            var ok = confirm("Are you sure to cancel the form?");
+                            if (ok) clearForm();
+                        });
+                    </script>
+                }
+
+
+                    <!-- Address Details Column -->
+                    <div class="side-by-side-col" id="contactus">
+                        <div class="address-box">
+                            <h3>Our Location</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> Newroad-22, Kathmandu, Nepal</p>
+
+                            <p>
+                                <a href="tel:015313660" style="text-decoration:none; color:inherit;">
+                                    <i class="fas fa-phone"></i> 01-5313660
+                                </a>
+                            </p>
+
+                            <p>
+                                <a href="https://wa.me/985100162" target="_blank" style="text-decoration:none; color:inherit;">
+                                    <i class="fa-brands fa-whatsapp"></i> 985100162
+                                </a>
+                            </p>
+
+                            <p>
+                                <a href="https://mail.google.com/mail/?view=cm&to=unitechnep@gmail.com" target="_blank" style="text-decoration:none; color:inherit;">
+                                    <i class="fas fa-envelope"></i> unitechnep@gmail.com
+                                </a>
+                            </p>
+
+                            <!-- Opening Hours Detail Box -->
+                            <div class="opening-hours-box">
+                                <h3><i class="fas fa-clock"></i> Weekly Opening Hours</h3>
+                                <div class="opening-hours-grid">
+                                    <div class="day-time">
+                                        <span class="day">Sunday - Friday</span>
+                                        <span class="time">9:00 AM - 6:00 PM</span>
+                                    </div>
+                                    @* <div class="day-time">
+                                        <span class="day">Friday</span>
+                                        <span class="time">9:00 AM - 1:00 PM</span>
+                                    </div> *@
+                                    <div class="day-time">
+                                        <span class="day">Saturday</span>
+                                        <span class="time">Emergency Only</span>
+                                    </div>
+                                    <div class="day-time emergency">
+                                        <span class="day">24/7 Emergency</span>
+                                        <span class="time">Always Available</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Show success message
+            const messageContainer = document.getElementById('messageContainer');
+            messageContainer.innerHTML = `
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Thank you!</strong> Your message has been sent successfully. We'll get back to you within 24 hours.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+
+            // Reset form
+            this.reset();
+
+            // Scroll to message
+            messageContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+
+
+
+
+<!-- Map Section -->
+<section class="map-section-boxed">
+    <div class="map-box">
+        <div class="map-header-box">
+            <h2><i class="fas fa-map-marked-alt"></i> Find Our Location</h2>
+            <p>Visit our office for security consultations and product demonstrations</p>
+        </div>
+        <div class="map-container-box">
+            <!-- Replace the src below with your Google Maps iframe if needed -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.911876040693!2d-74.00601508459302!3d40.71277577933032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQyJzQ2LjgiTiA3NMKwMDAnMDUuMCJX!5e0!3m2!1sen!2snp!4v1702123456789!5m2!1sen!2snp"
+                    width="100%"
+                    height="350"
+                    style="border:0; border-radius:12px;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+           
+        </div>
+    </div>
+</section>
+
+<!-- ✅ jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- ✅ DataTables Core -->
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.0/css/dataTables.dataTables.min.css" />
+<script src="https://cdn.datatables.net/2.0.0/js/dataTables.min.js"></script>
+
+<!-- ✅ Buttons Extension -->
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.0.0/css/buttons.dataTables.min.css" />
+<script src="https://cdn.datatables.net/buttons/3.0.0/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.0.0/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.0.0/js/buttons.print.min.js"></script>
+
+<!-- ✅ JSZip + pdfmake (for Excel & PDF) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+<!-- ✅ Toastr -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+

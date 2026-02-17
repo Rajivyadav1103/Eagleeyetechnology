@@ -1,0 +1,30 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+/* Add padding to body to prevent content from being hidden under fixed navbar */
+body {
+    padding-top:14px; /* emergency bar height (36px) + navbar height */
+}
+
+/* For mobile responsive */
+@media (max-width: 991.98px) {
+    body {
+        padding-top: 0; /* Remove padding when navbar is not fixed on mobile */
+    }
+}

@@ -1,0 +1,849 @@
+﻿@model IEnumerable<EagleEyeTechnology.Models.Contact>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Nepali Calendar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --danger: #e63946;
+            --warning: #fca311;
+            --sidebar-width: 250px;
+            --header-height: 70px;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: white;
+            height: 100vh;
+            position: fixed;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+            .sidebar-header h2 {
+                font-size: 1.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+            .sidebar-menu ul {
+                list-style: none;
+            }
+
+            .sidebar-menu li {
+                margin-bottom: 5px;
+            }
+
+            .sidebar-menu a {
+                display: flex;
+                align-items: center;
+                padding: 12px 20px;
+                color: white;
+                text-decoration: none;
+                transition: all 0.3s;
+                font-size: 1rem;
+            }
+
+                .sidebar-menu a i {
+                    margin-right: 10px;
+                    font-size: 1.2rem;
+                }
+
+                .sidebar-menu a:hover, .sidebar-menu a.active {
+                    background-color: rgba(255, 255, 255, 0.1);
+                    border-left: 4px solid var(--success);
+                }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+            .header h1 {
+                font-size: 1.8rem;
+                color: var(--dark);
+            }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .user-info img {
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid var(--success);
+            }
+
+        /* Date Time Box */
+        .date-time-box {
+            background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+            color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+            .date-time-box h3 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+        .date-time-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .date-time-section {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+            .date-time-section h4 {
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+                border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+                padding-bottom: 10px;
+            }
+
+            .date-time-section .date-time {
+                font-size: 1.8rem;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .date-time-section .date {
+                font-size: 1.4rem;
+                margin-bottom: 8px;
+            }
+
+            .date-time-section .time {
+                font-size: 1.3rem;
+                opacity: 0.9;
+            }
+
+        /* Nepali Calendar Section */
+        .nepali-calendar-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+            .calendar-header h2 {
+                font-size: 1.8rem;
+                color: var(--dark);
+            }
+
+        .calendar-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .calendar-widget {
+            flex: 1;
+            max-width: 800px;
+            text-align: center;
+        }
+
+            .calendar-widget h3 {
+                margin-bottom: 15px;
+                color: var(--dark);
+                font-size: 1.5rem;
+            }
+
+        .calendar-frame {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Page */
+        .contact-page, .password-page, .email-page {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+
+        .contact-header, .password-header, .email-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-form, .password-form, .email-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group.full-width {
+                grid-column: 1 / -1;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 500;
+                color: var(--dark);
+            }
+
+            .form-group input, .form-group textarea, .form-group select {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-size: 1rem;
+                transition: border-color 0.3s;
+            }
+
+                .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+                    border-color: var(--primary);
+                    outline: none;
+                }
+
+            .form-group textarea {
+                height: 120px;
+                resize: vertical;
+            }
+
+        .password-strength {
+            height: 5px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s;
+        }
+
+        .password-strength.weak .password-strength-bar {
+            width: 30%;
+            background-color: var(--danger);
+        }
+
+        .password-strength.medium .password-strength-bar {
+            width: 60%;
+            background-color: var(--warning);
+        }
+
+        .password-strength.strong .password-strength-bar {
+            width: 100%;
+            background-color: #4ade80;
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+            .submit-btn:hover {
+                background-color: var(--secondary);
+            }
+
+        /* Responsive Design */
+        @@media (max-width: 992px) {
+            .date-time-container {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-container {
+                flex-direction: column;
+            }
+
+            .calendar-frame {
+                height: 500px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                overflow: hidden;
+            }
+
+            .sidebar-header h2 span, .sidebar-menu a span {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                justify-content: center;
+                padding: 15px;
+            }
+
+                .sidebar-menu a i {
+                    margin-right: 0;
+                }
+
+            .main-content {
+                margin-left: 70px;
+            }
+
+            .contact-form, .password-form, .email-form {
+                grid-template-columns: 1fr;
+            }
+
+            .date-time-section .date-time {
+                font-size: 1.5rem;
+            }
+
+            .date-time-section .date {
+                font-size: 1.2rem;
+            }
+
+            .date-time-section .time {
+                font-size: 1.1rem;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .calendar-frame {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-tachometer-alt"></i> <span>Admin Panel</span></h2>
+        </div>
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="#" class="active" id="dashboard-link"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+
+                <li>
+                 
+                <li><a href="#" id="contact-link"><i class="fas fa-address-book"></i> <span>Contact</span></a></li>
+
+                </li>
+
+
+
+                <li><a href="#" id="email-link"><i class="fas fa-envelope"></i> <span>Email Sender</span></a></li>
+                <li><a href="#" id="password-link"><i class="fas fa-key"></i> <span>Password</span></a></li>
+                <li><a href="#"><i class="fas fa-users"></i> <span>Users</span></a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> <span>Analytics</span></a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li>
+                    <a asp-controller="Auth" asp-action="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+            <div class="user-info">
+                <div>
+                    <h3>Mr.Mohan prasad Dhungana</h3>
+                    <p>Administrator</p>
+                </div>
+                <img src="@Url.Content("~/Images/CEO.jpg")" alt="User Avatar">
+
+                @* <img src="~/Images/CEO.jpg" alt="User Avatar"> *@
+            </div>
+        </div>
+        
+        <!-- Dashboard Content -->
+        <div id="dashboard-content">
+            <!-- Date Time Box -->
+            <div class="date-time-box">
+                <h3><i class="fas fa-clock"></i> Date & Time Display</h3>
+                <div class="date-time-container">
+                    <div class="date-time-section">
+                        <h4>English Date & Time</h4>
+                        <div class="date-time" id="english-date-time">
+                            <!-- English date and time will be updated by JavaScript -->
+                        </div>
+                        <div class="date" id="english-date-full">
+                            <!-- Full English date will be updated by JavaScript -->
+                        </div>
+                        <div class="time" id="english-time">
+                            <!-- English time will be updated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="date-time-section">
+                        <h4>नेपाली मिति र समय</h4>
+                        <div class="date-time" id="nepali-date-time">
+                            <!-- Nepali date and time will be updated by JavaScript -->
+                        </div>
+                        <div class="date" id="nepali-date-full">
+                            <!-- Full Nepali date will be updated by JavaScript -->
+                        </div>
+                        <div class="time" id="nepali-time">
+                            <!-- Nepali time will be updated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-widget">
+                <h3>Nepali Calendar</h3>
+                <iframe src="https://www.hamropatro.com/widgets/calender-small.php"
+                        frameborder="0" scrolling="no"
+                        class="calendar-frame"
+                        allowtransparency="true">
+                </iframe>
+            </div>
+
+
+
+
+        </div>
+       
+        <!-- Contact Page -->
+        <div class="contact-page" id="contact-content">
+            <!-- Bootstrap 5 CSS -->
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+            <!-- DataTables CSS -->
+            <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+            <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.3.6/css/buttons.dataTables.min.css" />
+
+            <div class="container mt-4">
+                <h2 class="text-center mb-4">Contact Messages</h2>
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table table-hover table-striped tblSetup">
+                            <thead>
+                                <tr>
+                                    <th>SN</th>
+                                    <th>FirstName</th>
+                                    <th>LastName</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null)
+                                {
+                                    var sn = 1;
+                                    foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@sn</td>
+                                            <td>@item.FirstName</td>
+                                            <td>@item.LastName</td>
+                                            <td>@item.Email</td>
+                                            <td>@item.PhoneNumber</td>
+                                            <td>@item.Message</td>
+                                        </tr>
+                                        sn++;
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scripts -->
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+            <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+            <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+            <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+            <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+
+            <script>
+                $(document).ready(function () {
+                    $('.tblSetup').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
+                        columnDefs: [{ targets: 0, searchable: false, orderable: false }],
+                        order: []
+                    });
+                });
+            </script>
+
+
+            <!-- Email Sender Page -->
+            <div class="email-page" id="email-content">
+                <div class="email-header">
+                    <h2>Email Sender</h2>
+                </div>
+                <div class="email-form">
+                    <div class="form-group">
+                        <label for="recipient">Recipient Email</label>
+                        <input type="email" id="recipient" placeholder="Enter recipient email">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Enter email subject">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="email-message">Message</label>
+                        <textarea id="email-message" placeholder="Enter your email message"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="attachment">Attachment</label>
+                        <input type="file" id="attachment">
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="low">Low</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <button class="submit-btn" id="send-email-btn"><i class="fas fa-paper-plane"></i> Send Email</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Change Page -->
+            <div class="password-page" id="password-content">
+                <div class="password-header">
+                    <h2>Change Password</h2>
+                </div>
+                <div class="password-form">
+                    <div class="form-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" placeholder="Enter current password">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" placeholder="Enter new password">
+                        <div class="password-strength" id="password-strength">
+                            <div class="password-strength-bar"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm New Password</label>
+                        <input type="password" id="confirm-password" placeholder="Confirm new password">
+                        <div id="password-match" style="margin-top: 5px; font-size: 0.9rem;"></div>
+                    </div>
+                    <div class="form-group full-width">
+                        <button class="submit-btn" id="change-password-btn">Change Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+                   // English month names
+            const englishMonths = [
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+
+            // Function to update date and time display
+            function updateDateTime() {
+                const now = new Date();
+
+                // --- English Date & Time ---
+                const englishDateFull = now.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                const englishTime = now.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: true
+                });
+
+                document.getElementById('english-date-time').textContent =
+                    `${englishMonths[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+                document.getElementById('english-date-full').textContent = englishDateFull;
+                document.getElementById('english-time').textContent = englishTime;
+
+                // --- Nepali Date & Time (simple placeholder) ---
+                // Replace "2080" with actual Nepali year calculation if using a library
+                let hours = now.getHours();
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                const seconds = now.getSeconds().toString().padStart(2, '0');
+                const ampm = hours >= 12 ? 'बेलुका' : 'बिहान';
+
+                hours = hours % 12;
+                hours = hours ? hours : 12; // convert 0 to 12
+
+                document.getElementById('nepali-date-time').textContent =
+                    `२०८० ${englishMonths[now.getMonth()]} ${now.getDate()} गते`;
+                document.getElementById('nepali-date-full').textContent =
+                    `नेपाली मिति: २०८० ${englishMonths[now.getMonth()]} ${now.getDate()}`;
+                document.getElementById('nepali-time').textContent =
+                    `समय: ${hours}:${minutes}:${seconds} ${ampm}`;
+            }
+
+            // Update date and time every second
+            setInterval(updateDateTime, 1000);
+
+            // Initial call
+            updateDateTime();
+
+            // --- Page Navigation ---
+            function showPage(page) {
+                const pages = ['dashboard', 'contact', 'email', 'password'];
+                pages.forEach(p => {
+                    document.getElementById(`${p}-content`).style.display = (p === page) ? 'block' : 'none';
+                });
+            }
+
+            function setActiveNav(activeElement) {
+                document.querySelectorAll('.sidebar-menu a').forEach(item => item.classList.remove('active'));
+                activeElement.classList.add('active');
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                // Navigation links
+                document.getElementById('dashboard-link').addEventListener('click', e => {
+                    e.preventDefault(); showPage('dashboard'); setActiveNav(e.target);
+                });
+                document.getElementById('contact-link').addEventListener('click', e => {
+                    e.preventDefault(); showPage('contact'); setActiveNav(e.target);
+                });
+                document.getElementById('email-link').addEventListener('click', e => {
+                    e.preventDefault(); showPage('email'); setActiveNav(e.target);
+                });
+                document.getElementById('password-link').addEventListener('click', e => {
+                    e.preventDefault(); showPage('password'); setActiveNav(e.target);
+                });
+
+                // Password inputs and email send buttons
+                document.getElementById('new-password').addEventListener('input', checkPasswordStrength);
+                document.getElementById('confirm-password').addEventListener('input', checkPasswordMatch);
+                document.getElementById('change-password-btn').addEventListener('click', changePassword);
+                document.getElementById('send-email-btn').addEventListener('click', sendEmail);
+            });
+
+            // Password strength checker
+            function checkPasswordStrength() {
+                const password = document.getElementById('new-password').value;
+                const strengthBar = document.getElementById('password-strength');
+
+                // Reset
+                strengthBar.className = 'password-strength';
+
+                if (password.length === 0) return;
+
+                // Check password strength
+                let strength = 0;
+
+                // Length check
+                if (password.length >= 8) strength++;
+
+                // Contains lowercase
+                if (/[a-z]/.test(password)) strength++;
+
+                // Contains uppercase
+                if (/[A-Z]/.test(password)) strength++;
+
+                // Contains numbers
+                if (/[0-9]/.test(password)) strength++;
+
+                // Contains special characters
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+                // Update strength indicator
+                if (strength <= 2) {
+                    strengthBar.classList.add('weak');
+                } else if (strength <= 4) {
+                    strengthBar.classList.add('medium');
+                } else {
+                    strengthBar.classList.add('strong');
+                }
+            }
+
+            // Password match checker
+            function checkPasswordMatch() {
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                const matchIndicator = document.getElementById('password-match');
+
+                if (confirmPassword.length === 0) {
+                    matchIndicator.textContent = '';
+                    matchIndicator.style.color = '';
+                    return;
+                }
+
+                if (newPassword === confirmPassword) {
+                    matchIndicator.textContent = 'Passwords match';
+                    matchIndicator.style.color = '#4ade80';
+                } else {
+                    matchIndicator.textContent = 'Passwords do not match';
+                    matchIndicator.style.color = '#e63946';
+                }
+            }
+
+            // Change password function
+            function changePassword() {
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+
+                // Simple validation
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords do not match');
+                    return;
+                }
+
+                if (newPassword.length < 8) {
+                    alert('New password must be at least 8 characters long');
+                    return;
+                }
+
+                // In a real application, you would send this to a server
+                alert('Password changed successfully!');
+
+                // Reset form
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-password').value = '';
+                document.getElementById('password-strength').className = 'password-strength';
+                document.getElementById('password-match').textContent = '';
+            }
+
+            // Send email function
+            function sendEmail() {
+                const recipient = document.getElementById('recipient').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('email-message').value;
+
+                // Simple validation
+                if (!recipient || !subject || !message) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+
+                // In a real application, you would send this to a server
+                alert(`Email sent successfully to ${recipient}`);
+
+                // Reset form
+                document.getElementById('recipient').value = '';
+                document.getElementById('subject').value = '';
+                document.getElementById('email-message').value = '';
+                document.getElementById('attachment').value = '';
+                document.getElementById('priority').value = 'normal';
+            }
+        </script>
+</body>
+</html>

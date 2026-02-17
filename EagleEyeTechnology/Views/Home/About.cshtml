@@ -1,0 +1,626 @@
+﻿<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #1a56db;
+        --primary-dark: #1e3a8a;
+        --primary-light: #3b82f6;
+        --secondary: #10b981;
+        --accent: #f59e0b;
+        --cream-bg: #f8f5f0;
+        --cream-light: #fffcf5;
+        --cream-dark: #f0ebe0;
+        --text: #333333;
+        --text-light: #666666;
+        --border: #e5e0d6;
+    }
+
+
+    .container-custom {
+        max-width: 1400px;
+        margin-top: 100px;
+       
+
+  
+       
+    
+    }
+
+    /* Hero Section */
+    .about-hero-custom {
+        padding: 60px 5% 40px;
+        text-align: center;
+        background: linear-gradient(rgba(248, 245, 240, 0.9), rgba(248, 245, 240, 0.9)), url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+        background-size: cover;
+        background-position: center;
+        border-radius: 20px;
+        margin-bottom: 40px;
+    }
+
+        .about-hero-custom h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-hero-custom p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+    .hero-stats-custom {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+        max-width: 800px;
+        margin: 3rem auto 0;
+    }
+
+    .stat-card-custom {
+        background: var(--cream-light);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+        .stat-card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    .stat-number-custom {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 0.3rem;
+    }
+
+    .stat-label-custom {
+        color: var(--text-light);
+        font-size: 0.9rem;
+    }
+
+    /* Mission Section */
+    .mission-section-custom {
+        padding: 40px 5%;
+        background: var(--cream-light);
+        border-radius: 20px;
+        margin-bottom: 40px;
+    }
+
+    .section-title-custom {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--text);
+    }
+
+        .section-title-custom::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+    .mission-content-custom {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .mission-text-custom h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--text);
+    }
+
+    .mission-text-custom p {
+        color: var(--text-light);
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .mission-features-custom {
+        list-style: none;
+    }
+
+        .mission-features-custom li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .mission-features-custom i {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+
+    .mission-image-custom {
+        position: relative;
+    }
+
+        .mission-image-custom img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+    /* Compact Values Section */
+    .values-section-custom {
+        padding: 40px 5%;
+        background: var(--cream-bg);
+        border-radius: 20px;
+        margin-bottom: 40px;
+    }
+
+    .values-grid-custom {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .value-card-custom {
+        background: var(--cream-light);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+        .value-card-custom:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    .value-icon-custom {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .value-card-custom h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+        color: var(--text);
+    }
+
+    .value-card-custom p {
+        color: var(--text-light);
+        line-height: 1.5;
+        font-size: 0.85rem;
+    }
+
+    /* Team Section */
+    .team-section-custom {
+        padding: 40px 5%;
+        background: var(--cream-light);
+        border-radius: 20px;
+        margin-bottom: 40px;
+    }
+
+    .team-grid-custom {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .team-card-custom {
+        background: var(--cream-light);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+        .team-card-custom:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    .team-avatar-custom {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: white;
+        font-weight: bold;
+    }
+
+    .team-card-custom h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        color: var(--text);
+    }
+
+    .team-role-custom {
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .team-bio-custom {
+        color: var(--text-light);
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    /* CTA Section */
+    .cta-section-custom {
+        padding: 40px 5%;
+        background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+        text-align: center;
+        border-radius: 20px;
+    }
+
+    .cta-content-custom {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+        .cta-content-custom h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .cta-content-custom p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+    .cta-buttons-custom {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-custom {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-primary-custom {
+        background: white;
+        color: var(--primary);
+    }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+    .btn-secondary-custom {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+        .btn-secondary-custom:hover {
+            border-color: white;
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+    /* Responsive Design */
+    @@media (max-width: 1024px) {
+        .values-grid-custom {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .mission-content-custom {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .about-hero-custom h1 {
+            font-size: 2.2rem;
+        }
+
+        .hero-stats-custom {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .cta-content-custom h2 {
+            font-size: 1.5rem;
+        }
+
+        .values-grid-custom {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .hero-stats-custom {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-number-custom {
+            font-size: 1.8rem;
+        }
+
+        .cta-buttons-custom {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-custom {
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .values-grid-custom {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="container-custom ">
+    <!-- Hero Section -->
+    <section class="about-hero-custom">
+        <h1>About EagleEye Technology</h1>
+        <p>Leading the security industry with cutting-edge CCTV technology and unmatched expertise since 2010. Your safety is our priority.</p>
+
+        <div class="hero-stats-custom">
+            <div class="stat-card-custom">
+                <div class="stat-number-custom">5,000+</div>
+                <div class="stat-label-custom">Installations</div>
+            </div>
+            <div class="stat-card-custom">
+                <div class="stat-number-custom">24/7</div>
+                <div class="stat-label-custom">Monitoring</div>
+            </div>
+            <div class="stat-card-custom">
+                <div class="stat-number-custom">98%</div>
+                <div class="stat-label-custom">Client Satisfaction</div>
+            </div>
+            <div class="stat-card-custom">
+                <div class="stat-number-custom">15+</div>
+                <div class="stat-label-custom">Years Experience</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section-custom">
+        <div class="mission-heading-wrapper-custom">
+            <h2 class="mission-glow-title-custom">About Company</h2>
+        </div>
+
+        <div class="mission-content-custom">
+            <div class="mission-text-custom">
+                <h3>Protecting What Matters Most</h3>
+                <div class=" about-content">
+
+                    <p style="text-align: justify;">
+                        <strong>Eagle Eye Technology</strong> is a prominent distributor established in 2010, dedicated to 
+                        delivering premium security solutions and related technologies across Nepal. The organization is driven by 
+                        a team of skilled, passionate, and experienced professionals with diverse technical expertise. 
+                        The company's core mission is to provide advanced digital surveillance systems along with exceptional after-sales support throughout the nation. 
+                        Our vision is to lead the video surveillance industry and play a significant role in enhancing safety across Nepal by offering dependable, high-performance products and services. 
+                        <strong>Eagle Eye Technology, Miracall, Jovision, Hrui, and Consistent</strong> are some of the esteemed global brands represented by Jovision in Nepal.
+                        Our comprehensive product range includes <strong>CCTV cameras, XVRs, NVRs, hard drives, networking cables, video intercoms, LED monitors,</strong> and more.
+                    </p>
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-primary btn-hover">
+                        More About US
+                    </a>
+
+                </div>
+            </div>
+            <div class="mission-image-custom">
+                <img src="~/Images/company2.png" alt="CCTV Control Room">
+            </div>
+        </div>
+    </section>
+
+    <!-- Compact Values Section -->
+    <section class="values-section-custom">
+        <div class="values-heading-wrapper-custom">
+            <h2 class="values-glow-title-custom">Our Values</h2>
+        </div>
+
+        <div class="values-grid-custom">
+            <div class="value-card-custom">
+                <div class="value-icon-custom">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Security First</h3>
+                <p>Your safety is our top priority. We implement multiple layers of protection to ensure complete security coverage.</p>
+            </div>
+            <div class="value-card-custom">
+                <div class="value-icon-custom">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Innovation</h3>
+                <p>We continuously research and develop new technologies to stay ahead of emerging security threats.</p>
+            </div>
+            <div class="value-card-custom">
+                <div class="value-icon-custom">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>Trust & Reliability</h3>
+                <p>Building long-term relationships based on trust, reliability, and exceptional service delivery.</p>
+            </div>
+            <div class="value-card-custom">
+                <div class="value-icon-custom">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Customer Focus</h3>
+                <p>We listen to our clients' needs and tailor solutions that exceed their expectations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section-custom">
+        <div class="leadership-heading-wrapper-custom">
+            <h2 class="leadership-glow-title-custom">Leadership Team</h2>
+        </div>
+
+        <div class="team-grid-custom">
+            <div class="team-card-custom">
+                @* <div class="team-avatar-custom">JS</div> *@
+                <!-- remove the JS text and put an <img> inside -->
+                <div class="team-avatar-custom">
+                    <img src="~/Images/CEO.jpg" alt="Team member">
+                </div>
+
+                <h3>Mr.Mohan Prasad Dhungana</h3>
+                <div class="team-role-custom">CEO & Founder</div>
+                <p class="team-bio-custom">
+                    Mr. Mohan, Owner and CEO of EagleEye Technology, drives innovation with over 20 years of expertise in security solutions.
+                </p>
+
+            </div>
+            <div class="team-card-custom">
+                @* <div class="team-avatar-custom">SR</div> *@
+                <div class="team-avatar-custom">
+                  
+                </div>
+
+                <h3></h3>
+                <div class="team-role-custom">Accountain</div>
+                <p class="team-bio-custom">
+                    Eagle Eye Technology ensures financial precision and transparency, managing accounts with expertise and dedication.
+                </p>
+
+            </div>
+            <div class="team-card-custom">
+                <div class="team-avatar-custom">
+                    <img src="~/Images/OPRATORs.jpg" alt="Team member">
+                </div>
+
+                <h3>Mr.Abhishek chamlagain </h3>
+                <div class="team-role-custom">Head of Operations</div>
+                <p class="team-bio-custom"> Eagle Eye Technology ensures seamless installation and 24/7 monitoring services for all our clients.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="partners-section-custom">
+        <h2 class="partner-glow-title-custom">Our Partner</h2>
+
+        <div class="partners-box-custom">
+            <!-- Partner logos -->
+            <div class="partner-logo-custom">
+                <img src="~/Images/logoremovebggg.png" alt="Brand 1">
+            </div>
+            <div class="partner-logo-custom">
+                <img src="~/Images/logohrui.png" alt="Brand 2">
+            </div>
+            <div class="partner-logo-custom">
+                <img src="~/Images/jovisionlogo.webp" alt="Brand 3">
+            </div>
+            <div class="partner-logo-custom">
+                <img src="~/Images/micrall-removebg-preview.png" alt="Brand 4">
+            </div>
+            <div class="partner-logo-custom">
+                <img src="~/Images/consistentlog.png" alt="Brand 5">
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section-custom mb-4">
+        <div class="cta-content-custom">
+            <h2>Ready to Secure Your Property?</h2>
+            <p>Join thousands of satisfied customers who trust SecureVision for their security needs. Get a free consultation and customized security assessment today.</p>
+            <div class="cta-buttons-custom">
+                <a asp-controller="Home" asp-action="Contact" class="btn-custom btn-primary-custom">
+                    Get Free Consultation
+                </a>
+
+                <a asp-controller="Home" asp-action="Products" class="btn-custom btn-secondary-custom">
+                    View Our Products
+                </a>
+
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
