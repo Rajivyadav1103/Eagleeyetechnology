@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\Dell\\OneDrive - padmashree International College\\Desktop\\.net class 1\\EagleEyeTechnology\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{EE79A89A-1635-43EB-835B-0B382FF3567F}|EagleEyeTechnology\\EagleEyeTechnology.csproj|c:\\users\\dell\\onedrive - padmashree international college\\desktop\\.net class 1\\eagleeyetechnology\\eagleeyetechnology\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{EE79A89A-1635-43EB-835B-0B382FF3567F}|EagleEyeTechnology\\EagleEyeTechnology.csproj|solutionrelative:eagleeyetechnology\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{EE79A89A-1635-43EB-835B-0B382FF3567F}|EagleEyeTechnology\\EagleEyeTechnology.csproj|c:\\users\\dell\\onedrive - padmashree international college\\desktop\\.net class 1\\eagleeyetechnology\\eagleeyetechnology\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{EE79A89A-1635-43EB-835B-0B382FF3567F}|EagleEyeTechnology\\EagleEyeTechnology.csproj|solutionrelative:eagleeyetechnology\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -18,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,7 +30,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Dell\\OneDrive - padmashree International College\\Desktop\\.net class 1\\EagleEyeTechnology\\EagleEyeTechnology\\appsettings.json",
+              "RelativeDocumentMoniker": "EagleEyeTechnology\\appsettings.json",
+              "ToolTip": "C:\\Users\\Dell\\OneDrive - padmashree International College\\Desktop\\.net class 1\\EagleEyeTechnology\\EagleEyeTechnology\\appsettings.json",
+              "RelativeToolTip": "EagleEyeTechnology\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-17T16:45:14.6Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "AdminDashboard.cshtml",
               "DocumentMoniker": "C:\\Users\\Dell\\OneDrive - padmashree International College\\Desktop\\.net class 1\\EagleEyeTechnology\\EagleEyeTechnology\\Views\\Admin\\AdminDashboard.cshtml",
               "RelativeDocumentMoniker": "EagleEyeTechnology\\Views\\Admin\\AdminDashboard.cshtml",
@@ -38,7 +55,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "AdminController.cs",
               "DocumentMoniker": "C:\\Users\\Dell\\OneDrive - padmashree International College\\Desktop\\.net class 1\\EagleEyeTechnology\\EagleEyeTechnology\\Controllers\\AdminController.cs",
               "RelativeDocumentMoniker": "EagleEyeTechnology\\Controllers\\AdminController.cs",
